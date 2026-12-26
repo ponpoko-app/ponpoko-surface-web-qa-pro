@@ -6,6 +6,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@ponpoko-app/surface-sdk": "file:vendor/ponpoko-app-surface-sdk-1.8.0.tgz"
+    "@ponpoko-app/surface-sdk": "file:vendor/ponpoko-app-surface-sdk-1.9.1.tgz"
   }
 }

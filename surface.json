@@ -1,7 +1,7 @@
 {
   "id": "web-qa-pro",
   "name": "Web QA Pro",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "entry": "pages/studio/index.html",
   "description": "Pro QA Studio: วางลิงก์แล้วทดสอบเว็บได้เลย เก็บหลายสภาพแวดล้อมและโปรไฟล์ล็อกอิน รันยาวหลาย viewport มี Safe Mode กันปุ่มเสี่ยง แปลงโจทย์ภาษาคนเป็นขั้นตอน จับบั๊ก Visual Diff และส่งออกรายงาน HTML ออฟไลน์",
   "contributes": [

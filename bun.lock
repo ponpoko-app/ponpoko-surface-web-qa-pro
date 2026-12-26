@@ -4,11 +4,11 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "@ponpoko-app/surface-sdk": "file:vendor/ponpoko-app-surface-sdk-1.8.0.tgz",
+        "@ponpoko-app/surface-sdk": "file:vendor/ponpoko-app-surface-sdk-1.9.1.tgz",
       },
     },
   },
   "packages": {
-    "@ponpoko-app/surface-sdk": ["@ponpoko-app/surface-sdk@vendor/ponpoko-app-surface-sdk-1.8.0.tgz", { "bin": { "ponpoko-surface": "./bin/ponpoko-surface.mjs" } }, "sha512-yRkVAJbdhrKQpRCR9GkcT7gg/jk4khLR6KIXDABdoqHRvAIvfXUVElkaYMXcdsMUkJ8Vlf9mydyYX2tNR2tzSA=="],
+    "@ponpoko-app/surface-sdk": ["@ponpoko-app/surface-sdk@vendor/ponpoko-app-surface-sdk-1.9.1.tgz", { "bin": { "ponpoko-surface": "./bin/ponpoko-surface.mjs" } }, "sha512-R1+Yh0FbTawuHm6AXz18/2XWaKZJADowpodbAcxHyHf1aZshkEoLKY7MSqQcTdJ746nqMuY3xBW72IbC+Jg6iA=="],
   }
 }
