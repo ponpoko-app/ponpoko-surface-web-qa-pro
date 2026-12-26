@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th" data-pp-ready="pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web QA Pro — Studio</title>
+  <link rel="stylesheet" href="../../sdk-tokens.css">
+  <link rel="stylesheet" href="../../sdk-components.css">
+  <link rel="stylesheet" href="../../surface.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="app" class="pp-app qa-app" data-pp-layout="three-pane-inspector">
+    <div id="host-banner" class="pp-banner" data-tone="error" role="alert" hidden></div>
+    <header class="pp-app-topbar qa-topbar">
+      <button class="pp-icon-button" type="button" data-pp-toggle="sidebar" aria-expanded="true" aria-label="ยุบแถบซ้าย" data-pp-tooltip="ยุบ/ขยายแถบซ้าย">☰</button>
+      <span class="qa-brand"><span class="qa-brand-mark" aria-hidden="true"></span>Web QA Pro</span>
+      <div class="qa-topbar-spacer"></div>
+      <span id="topbar-state" class="pp-status"></span>
+      <button class="pp-icon-button" type="button" data-pp-backend-refresh aria-label="โหลดข้อมูลจาก backend ใหม่" data-pp-tooltip="รีเฟรชข้อมูลจาก backend"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"></path><path d="M20.5 3.5V9H15"></path></svg></button>
+      <button class="pp-icon-button" type="button" data-pp-toggle="inspector" aria-expanded="true" aria-label="ยุบ Inspector" data-pp-tooltip="ยุบ/ขยาย Inspector">◧</button>
+    </header>
+
+    <nav class="pp-sidebar pp-pane" aria-label="เว็บที่บันทึก">
+      <div class="pp-pane-header">
+        <h2 class="pp-pane-title">เว็บที่บันทึก</h2>
+        <button class="pp-icon-button" type="button" data-open="dialog-site" aria-label="เพิ่มเว็บ" data-pp-tooltip="เพิ่มเว็บและสภาพแวดล้อม">＋</button>
+      </div>
+      <div class="pp-pane-body" id="sidebar-body"></div>
+    </nav>
+
+    <main class="pp-main pp-pane" aria-label="รันและตรวจ">
+      <div class="pp-pane-header">
+        <h1 class="pp-pane-title">รันและตรวจ</h1>
+        <span id="run-summary" class="pp-status"></span>
+      </div>
+      <div class="pp-pane-body qa-main-body">
+        <section class="qa-runbar" aria-label="แถบรัน">
+          <div class="qa-url-row">
+            <input id="url-input" class="pp-input qa-url-input" type="url" inputmode="url" placeholder="วางลิงก์เว็บที่ต้องการทดสอบ เช่น https://staging.example.com" autocomplete="off" aria-label="URL ที่จะทดสอบ">
+            <button id="btn-run" class="pp-button" type="button" data-variant="primary">ทดสอบทันที (AI Scan)</button>
+            <button id="btn-save-site" class="pp-button" type="button">บันทึกเว็บนี้</button>
+          </div>
+          <div class="qa-runbar-row">
+            <label class="qa-viewport-pick" for="viewport-select">
+              <span class="qa-sub">ขนาดจอ</span>
+              <select id="viewport-select" class="pp-select qa-viewport-select" aria-label="ขนาดจอที่จะทดสอบ"></select>
+            </label>
+            <div class="qa-run-controls">
+              <button id="btn-pause" class="pp-button" type="button" hidden>พัก</button>
+              <button id="btn-resume" class="pp-button" type="button" hidden>ทำต่อ</button>
+              <button id="btn-stop" class="pp-button" type="button" data-variant="danger" hidden>หยุด</button>
+              <button id="btn-rerun-failed" class="pp-button" type="button" hidden>รันซ้ำเฉพาะที่พัง</button>
+            </div>
+          </div>
+          <p id="viewport-note" class="qa-sub qa-note" role="note"></p>
+          <p id="run-note" class="qa-sub qa-note" role="status"></p>
+          <p class="qa-engine-note"><span id="engine-badge" class="qa-engine-badge" data-engine="checking">กำลังตรวจเอนจิน…</span></p>
+
+          <div class="qa-scenario" aria-label="AI Scenarios">
+            <div class="qa-section-row">
+              <h3 class="pp-section-header">AI Scenarios — โจทย์ภาษาคน</h3>
+              <span id="scenario-hint" class="qa-sub"></span>
+            </div>
+            <textarea id="scenario-prompt" class="pp-input qa-scenario-input" rows="2" placeholder="พิมพ์โจทย์ เช่น กรองตารางด้วย &quot;รออนุมัติ&quot; แล้วเปิดแถวแรก ตรวจว่ามีคำว่าอนุมัติ (คั่นหลายขั้นด้วยเครื่องหมายจุลภาคหรือขึ้นบรรทัดใหม่)"></textarea>
+            <div class="qa-row qa-wrap">
+              <button id="btn-scenario-parse" class="pp-button" type="button" data-variant="primary">แปลงด้วย AI</button>
+              <button id="btn-scenario-run" class="pp-button" type="button" hidden>รันขั้นตอน</button>
+            </div>
+            <div id="scenario-card" class="qa-scenario-card"></div>
+            <div class="qa-scenario-history" id="scenario-history"></div>
+          </div>
+        </section>
+
+        <div class="qa-work">
+          <section class="qa-col" aria-label="ความคืบหน้า">
+            <h3 class="pp-section-header">ความคืบหน้าสด</h3>
+            <div id="progress-list" class="qa-list"></div>
+          </section>
+
+          <section class="qa-col qa-col-viewer" aria-label="ภาพหน้าจอ">
+            <div class="qa-viewer-head">
+              <h3 class="pp-section-header">ภาพหน้าจอล่าสุด</h3>
+              <div id="viewer-tabs" class="pp-segmented" role="tablist" aria-label="สลับ viewport"></div>
+            </div>
+            <div id="viewer-frame" class="qa-viewer-frame"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <aside class="pp-inspector pp-pane" aria-label="Inspector">
+      <div class="pp-pane-header">
+        <h2 class="pp-pane-title">Inspector</h2>
+        <label class="qa-check-inline"><input id="show-ignored" type="checkbox"> <span>แสดงที่ข้ามแล้ว</span></label>
+      </div>
+      <div class="pp-pane-body qa-inspector-body">
+        <section class="qa-insp-section">
+          <h3 class="pp-section-header">บั๊ก <span id="bug-count" class="qa-count"></span></h3>
+          <div id="bugs-panel"></div>
+        </section>
+        <section class="qa-insp-section">
+          <div class="qa-section-row">
+            <h3 class="pp-section-header">Network</h3>
+            <select id="net-filter" class="pp-select qa-select-sm" aria-label="กรอง Network">
+              <option value="all">ทั้งหมด</option>
+              <option value="document">document</option>
+              <option value="fetch">fetch</option>
+              <option value="script">script</option>
+              <option value="stylesheet">stylesheet</option>
+              <option value="image">image</option>
+            </select>
+          </div>
+          <div id="network-panel" class="qa-net-wrap"></div>
+        </section>
+        <section class="qa-insp-section">
+          <div class="qa-section-row">
+            <h3 class="pp-section-header">Visual Diff</h3>
+            <span id="diff-badge" class="pp-badge"></span>
+          </div>
+          <div id="diff-panel"></div>
+        </section>
+      </div>
+    </aside>
+
+    <footer class="pp-app-statusbar qa-statusbar">
+      <span id="status-runs">0 รอบ</span>
+      <span id="status-sites">0 เว็บ</span>
+      <span id="status-save">พร้อม</span>
+    </footer>
+
+    <dialog class="pp-dialog qa-dialog" id="dialog-site" aria-label="ตั้งค่าเว็บและสภาพแวดล้อม">
+      <div class="qa-dialog-head">
+        <h2>ตั้งค่าเว็บและสภาพแวดล้อม</h2>
+        <button class="pp-icon-button" type="button" data-pp-modal-close aria-label="ปิด">✕</button>
+      </div>
+      <div class="qa-dialog-body">
+        <label class="qa-field"><span>ชื่อเว็บ</span><input id="site-name" class="pp-input" placeholder="เช่น Backoffice ร้านสวนคุณตา"></label>
+        <label class="qa-field"><span>คำอธิบาย</span><input id="site-desc" class="pp-input" placeholder="เว็บนี้ใช้ทำอะไร ทีมไหนดูแล"></label>
+        <div class="qa-section-row"><h3 class="pp-section-header">สภาพแวดล้อม</h3><button class="pp-button" type="button" id="btn-add-env">เพิ่มสภาพแวดล้อม</button></div>
+        <div id="env-list" class="qa-env-list"></div>
+        <p class="qa-sub">เช่น Local · Staging · Prod หรือProduction / UAT แต่ละสภาพแวดล้อมมี URL ของตัวเอง</p>
+        <div class="qa-dialog-foot">
+          <button class="pp-button" type="button" data-pp-modal-close>ยกเลิก</button>
+          <button class="pp-button" type="button" data-variant="primary" id="btn-save-site-confirm">บันทึกเว็บ</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="pp-dialog qa-dialog" id="dialog-profile" aria-label="ล็อกอินโปรไฟล์">
+      <div class="qa-dialog-head">
+        <h2>ล็อกอินโปรไฟล์ — <span id="profile-site-name"></span></h2>
+        <button class="pp-icon-button" type="button" data-pp-modal-close aria-label="ปิด">✕</button>
+      </div>
+      <div class="qa-dialog-body">
+        <p class="qa-sub">แอปเตรียมโฟลเดอร์โปรไฟล์แยกให้แต่ละบัญชี — คุณเปิดลิงก์ล็อกอินในเบราว์เซอร์เองแล้วกด “ล็อกอินเสร็จแล้ว” ระบบจึงบันทึกสถานะเซสชัน (ไม่มีการเก็บรหัสผ่านในแอป)</p>
+        <div class="qa-row qa-wrap">
+          <input id="profile-name" class="pp-input qa-grow" placeholder="ชื่อโปรไฟล์ เช่น Admin" aria-label="ชื่อโปรไฟล์">
+          <input id="profile-role" class="pp-input qa-role-input" placeholder="สิทธิ์ เช่น Admin / Staff" aria-label="สิทธิ์">
+          <button id="btn-add-profile" class="pp-button" type="button">เพิ่มโปรไฟล์</button>
+        </div>
+        <div id="profile-list" class="qa-profile-list"></div>
+        <p id="login-note" class="qa-sub qa-login-note" role="status"></p>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th" data-pp-ready="pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web QA Pro — แนวโน้มสุขภาพเว็บ</title>
+  <link rel="stylesheet" href="../../sdk-tokens.css">
+  <link rel="stylesheet" href="../../sdk-components.css">
+  <link rel="stylesheet" href="../../surface.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="app" class="pp-app qa-app" data-pp-layout="three-pane-inspector">
+    <div id="host-banner" class="pp-banner" data-tone="error" role="alert" hidden></div>
+    <header class="pp-app-topbar qa-topbar">
+      <button class="pp-icon-button" type="button" data-pp-toggle="sidebar" aria-expanded="true" aria-label="ยุบแถบซ้าย" data-pp-tooltip="ยุบ/ขยายแถบซ้าย">☰</button>
+      <span class="qa-brand"><span class="qa-brand-mark" aria-hidden="true"></span>Web QA Pro</span>
+      <span class="qa-crumb">แนวโน้มสุขภาพเว็บ</span>
+      <div class="qa-topbar-spacer"></div>
+      <button class="pp-button" type="button" id="btn-open-report">ไปหน้ารายงาน</button>
+    </header>
+
+    <nav class="pp-sidebar pp-pane" aria-label="เว็บที่เลือก">
+      <div class="pp-pane-header"><h2 class="pp-pane-title">เว็บและสภาพแวดล้อม</h2></div>
+      <div class="pp-pane-body" id="history-sidebar"></div>
+    </nav>
+
+    <main class="pp-main pp-pane">
+      <div class="pp-pane-header">
+        <h1 class="pp-pane-title">แนวโน้มสุขภาพเว็บ</h1>
+        <span id="history-summary" class="pp-status"></span>
+      </div>
+      <div class="pp-pane-body qa-main-body">
+        <section class="qa-kpi-row" id="kpi-row"></section>
+        <div id="regression-band"></div>
+        <section class="qa-chart-card">
+          <div class="qa-section-row"><h3 class="pp-section-header">คะแนนสุขภาพย้อนหลัง</h3><span id="score-hint" class="qa-sub"></span></div>
+          <div id="score-chart"></div>
+        </section>
+        <section class="qa-chart-card">
+          <div class="qa-section-row"><h3 class="pp-section-header">เวลาโหลดเฉลี่ยต่อรอบ</h3><span id="load-hint" class="qa-sub"></span></div>
+          <div id="load-chart"></div>
+        </section>
+        <section>
+          <div class="qa-section-row"><h3 class="pp-section-header">ประวัติรอบทดสอบ</h3><span class="qa-sub">กดแถวเพื่อดูภาพและบั๊กของรอบนั้น</span></div>
+          <div id="run-table"></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="pp-inspector pp-pane" aria-label="รายละเอียดรอบ">
+      <div class="pp-pane-header"><h2 class="pp-pane-title">รอบที่เลือก</h2></div>
+      <div class="pp-pane-body qa-inspector-body" id="run-detail"></div>
+    </aside>
+
+    <footer class="pp-app-statusbar qa-statusbar"><span id="history-count">—</span></footer>
+  </div>
+</body>
+</html>

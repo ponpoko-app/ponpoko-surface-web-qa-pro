@@ -1,0 +1,72 @@
+{
+  "id": "web-qa-pro",
+  "name": "Web QA Pro",
+  "version": "1.0.5",
+  "entry": "pages/studio/index.html",
+  "description": "Pro QA Studio: วางลิงก์แล้วทดสอบเว็บได้เลย เก็บหลายสภาพแวดล้อมและโปรไฟล์ล็อกอิน รันยาวหลาย viewport มี Safe Mode กันปุ่มเสี่ยง แปลงโจทย์ภาษาคนเป็นขั้นตอน จับบั๊ก Visual Diff และส่งออกรายงาน HTML ออฟไลน์",
+  "contributes": [
+    {
+      "slot": "nav",
+      "title": "Web QA Pro"
+    }
+  ],
+  "backend": {
+    "command": "backend.js",
+    "args": []
+  },
+  "methods": [
+    "app.status",
+    "state.load",
+    "page.detail",
+    "settings.set",
+    "site.save",
+    "site.delete",
+    "profile.save",
+    "profile.delete",
+    "profile.login.open",
+    "profile.login.mark",
+    "run.start",
+    "run.pause",
+    "run.resume",
+    "run.stop",
+    "run.delete",
+    "run.live",
+    "finding.ignore",
+    "scenario.parse",
+    "scenario.run",
+    "scenario.delete",
+    "checklist.import",
+    "checklist.import.file",
+    "checklist.evaluate",
+    "report.generate",
+    "qa.summarize",
+    "report.read"
+  ],
+  "cli": null,
+  "requires": {
+    "ai": 1
+  },
+  "pages": [
+    {
+      "id": "studio",
+      "title": "Studio — รันและตรวจ",
+      "entry": "pages/studio/index.html",
+      "summary": "วางลิงก์ รัน ดูความคืบหน้าสด ภาพหน้าจอ บั๊ก Network และ Visual Diff ในที่เดียว",
+      "status": "ready"
+    },
+    {
+      "id": "history",
+      "title": "แนวโน้มสุขภาพเว็บ",
+      "entry": "pages/history/index.html",
+      "summary": "กราฟคะแนนสุขภาพและเวลาโหลดย้อนหลัง แถบสรุป Regression และประวัติรอบทดสอบ",
+      "status": "ready"
+    },
+    {
+      "id": "reports",
+      "title": "รายงานและผู้ช่วย AI",
+      "entry": "pages/reports/index.html",
+      "summary": "สรุปบั๊กด้วย AI แนบ checklist ส่งออก HTML ออฟไลน์ Markdown และ JSON",
+      "status": "ready"
+    }
+  ]
+}

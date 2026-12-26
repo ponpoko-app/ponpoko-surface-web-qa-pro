@@ -1,0 +1,23 @@
+[
+  {
+    "budget": {
+      "output_bytes": 1048576,
+      "seconds": 120
+    },
+    "input": [
+      {
+        "text": "Example input for the setup check.",
+        "type": "text"
+      }
+    ],
+    "io": {
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ]
+    },
+    "request_id": "scaffold-ai-1"
+  }
+]

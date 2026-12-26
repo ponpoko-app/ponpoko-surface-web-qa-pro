@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th" data-pp-ready="pending">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web QA Pro — รายงานและผู้ช่วย AI</title>
+  <link rel="stylesheet" href="../../sdk-tokens.css">
+  <link rel="stylesheet" href="../../sdk-components.css">
+  <link rel="stylesheet" href="../../surface.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div id="app" class="pp-app qa-app" data-pp-layout="three-pane-inspector">
+    <div id="host-banner" class="pp-banner" data-tone="error" role="alert" hidden></div>
+    <header class="pp-app-topbar qa-topbar">
+      <button class="pp-icon-button" type="button" data-pp-toggle="sidebar" aria-expanded="true" aria-label="ยุบแถบซ้าย" data-pp-tooltip="ยุบ/ขยายแถบซ้าย">☰</button>
+      <span class="qa-brand"><span class="qa-brand-mark" aria-hidden="true"></span>Web QA Pro</span>
+      <span class="qa-crumb">รายงานและผู้ช่วย AI</span>
+      <div class="qa-topbar-spacer"></div>
+      <button class="pp-button" type="button" data-action="export" data-format="html">ส่งออก HTML</button>
+      <button class="pp-button" type="button" data-action="export" data-format="markdown">Markdown</button>
+      <button class="pp-button" type="button" data-action="export" data-format="json">JSON</button>
+      <button class="pp-button" type="button" data-open="dialog-checklist">แนบ checklist</button>
+    </header>
+
+    <nav class="pp-sidebar pp-pane" aria-label="รอบที่ต้องการออกรายงาน">
+      <div class="pp-pane-header"><h2 class="pp-pane-title">เลือกรอบ</h2></div>
+      <div class="pp-pane-body" id="report-runs"></div>
+    </nav>
+
+    <main class="pp-main pp-pane">
+      <div class="pp-pane-header">
+        <h1 class="pp-pane-title">รายงานและผู้ช่วย AI</h1>
+        <span id="report-summary" class="pp-status"></span>
+      </div>
+      <div class="pp-pane-body qa-main-body">
+        <section id="report-head" class="qa-report-head"></section>
+
+        <section class="qa-ai-card">
+          <div class="qa-section-row"><h3 class="pp-section-header">ผู้ช่วย AI สรุป QA</h3><span id="ai-hint" class="qa-sub"></span></div>
+          <div class="qa-row qa-wrap">
+            <button class="pp-button" type="button" data-action="ai" data-style="summary" data-variant="primary">สรุปผล QA</button>
+            <button class="pp-button" type="button" data-action="ai" data-style="triage">จัดลำดับความสำคัญ</button>
+            <button class="pp-button" type="button" data-action="ai" data-style="devMessage">ร่างข้อความแจ้ง dev</button>
+            <button class="pp-button" type="button" data-action="copy-ai" hidden id="btn-copy-ai">คัดลอกข้อความ</button>
+          </div>
+          <div id="ai-output"></div>
+        </section>
+
+        <section>
+          <div class="qa-section-row"><h3 class="pp-section-header">บั๊กในรายงาน</h3><span id="bug-summary" class="qa-sub"></span></div>
+          <div id="report-bugs"></div>
+        </section>
+
+        <section>
+          <div class="qa-section-row"><h3 class="pp-section-header">Checklist / spec ที่แนบ</h3><button class="pp-button" type="button" data-open="dialog-checklist">นำเข้า checklist</button></div>
+          <div id="checklist-panel"></div>
+        </section>
+
+        <section>
+          <div class="qa-section-row"><h3 class="pp-section-header">ไฟล์รายงานที่ส่งออกแล้ว</h3><span class="qa-sub">เก็บในโฟลเดอร์ข้อมูลของ surface</span></div>
+          <div id="report-history"></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="pp-inspector pp-pane" aria-label="สรุปรายงาน">
+      <div class="pp-pane-header"><h2 class="pp-pane-title">สรุปรายงาน</h2></div>
+      <div class="pp-pane-body qa-inspector-body" id="report-side"></div>
+    </aside>
+
+    <dialog class="pp-dialog qa-dialog" id="dialog-checklist" aria-label="แนบ checklist">
+      <div class="qa-dialog-head">
+        <h2>แนบ checklist / spec</h2>
+        <button class="pp-icon-button" type="button" data-pp-modal-close aria-label="ปิด">✕</button>
+      </div>
+      <div class="qa-dialog-body">
+        <p class="qa-sub">วางข้อความ checklist หรือเลือกไฟล์ .md / .txt / .json ที่มีรายการอยู่ — ระบบจะเทียบแต่ละข้อกับบั๊กในรอบ</p>
+        <label class="qa-field"><span>ชื่อ checklist</span><input id="checklist-name" class="pp-input" placeholder="เช่น Checklist รอบ UAT"></label>
+        <div class="qa-row qa-wrap">
+          <button class="pp-button" type="button" id="btn-pick-file">เลือกไฟล์จากเครื่อง</button>
+          <span id="pick-note" class="qa-sub"></span>
+        </div>
+        <label class="qa-field"><span>หรือวางข้อความ</span><textarea id="checklist-text" class="pp-input" rows="6" placeholder="หนึ่งข้อต่อบรรทัด เช่น\nหน้าโหลดได้โดยไม่มีรูปเสีย\nฟอร์มต้องมี label ครบ"></textarea></label>
+        <div class="qa-dialog-foot">
+          <button class="pp-button" type="button" data-pp-modal-close>ยกเลิก</button>
+          <button class="pp-button" type="button" data-variant="primary" id="btn-save-checklist">นำเข้าและเทียบผล</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>
